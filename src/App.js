@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
+
+import TicketList from "./components/TicketList";
+import AddTicket from "./components/AddTicket";
+import Sidebar from "./components/Sidebar";
 
 function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => setSidebarOpen(prev => !prev);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="d-flex">
+      <Sidebar isOpen={sidebarOpen} onToggle={toggleSidebar} />
+
+      {/* MAIN CONTENT */}
+      <main className="flex-grow-1 p-3">
+        {/* Mobile toggle button */}
+        <button
+          className="btn btn-primary d-md-none mb-3 w-screen overflow-x-hidden"
+          onClick={toggleSidebar}
         >
-          Learn React
-        </a>
-      </header>
+          <i className="bi bi-list"></i>
+        </button>
+
+        <Routes>
+          <Route path="/" element={<TicketList />} />
+          <Route path="/add-ticket" element={<AddTicket />} />
+        </Routes>
+      </main>
     </div>
   );
 }
