@@ -169,10 +169,10 @@ function AddTicket() {
                     <textarea className="form-control" name="description" value={formData.description} onChange={handleChange} rows="4" placeholder="Describe the issue..."></textarea>
                   </div>
 
-                  <div className="col-12 text-end mt-4">
-                    <button type="button" className="btn btn-secondary me-2" onClick={() => navigate('/')}>Cancel</button>
-                    <button type="submit" className="btn btn-primary px-4">
-                      <i className="bi bi-plus-circle me-1"></i>Submit Ticket
+                  <div className="col-12 text-end mt-4 p-3">
+                    <button type="button" className="btn btn-secondary me-2 mb-3" onClick={() => navigate('/')}>Cancel</button>
+                    <button type="submit" className="btn btn-primary px-4 mb-3">
+                      <i className="bi bi-plus-circle me-1 mb-3"></i>Submit Ticket
                     </button>
                   </div>
                 </div>

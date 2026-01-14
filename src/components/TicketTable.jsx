@@ -15,7 +15,8 @@ function TicketTable() {
   };
 
   return (
-    <div className="card p-3 w-screen overflow-x-hidden lg:w-[100%]">
+    < >
+    <div className="card p-3">
       <div className="table-responsive" style={{ height: '400px' }}>
         <table className="table table-striped align-middle min-w-full">
           <thead className="table-light">
@@ -52,7 +53,7 @@ function TicketTable() {
         </table>
       </div>
 
-      <nav aria-label="Ticket table pagination" className="mt-3">
+      <nav aria-label="Ticket table pagination" className=" w-screen overflow-x-hidden lg:w-[100%]">
         <ul className="pagination justify-content-center flex-wrap">
           <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
             <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous</button>
@@ -68,6 +69,7 @@ function TicketTable() {
         </ul>
       </nav>
     </div>
+    </>
   );
 }
 
