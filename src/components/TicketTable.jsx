@@ -53,7 +53,7 @@ function TicketTable() {
         </table>
       </div>
 
-      <nav aria-label="Ticket table pagination" className=" w-screen overflow-x-hidden lg:w-[100%]">
+      <nav aria-label="Ticket table pagination">
         <ul className="pagination justify-content-center flex-wrap">
           <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
             <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous</button>
