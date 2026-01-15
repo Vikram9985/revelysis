@@ -1,4 +1,7 @@
+import { useNavigate } from 'react-router-dom';
+
 function Sidebar({ isOpen, onToggle }) {
+  const navigate = useNavigate();
   return (
     <>
       {/* Mobile Overlay */}
@@ -35,10 +38,10 @@ function Sidebar({ isOpen, onToggle }) {
           </li>
 
           <li className="nav-item">
-            <a className="nav-link text-white" href="#">
+            <button className="nav-link text-white text-start border-0 bg-transparent" onClick={() => navigate('/')}>
               <i className="bi bi-cpu me-2"></i>
               My Tickets
-            </a>
+            </button>
           </li>
 
           <li className="nav-item">
